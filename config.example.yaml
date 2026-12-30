@@ -1,0 +1,39 @@
+# Настройки сканера Авито.
+# Секреты (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID) хранятся в .env, не здесь.
+
+defaults:
+  interval_seconds: 300        # интервал между проходами
+  jitter_seconds: 60           # случайный разброс интервала ±
+  max_pages: 1                 # страниц поиска по умолчанию на профиль
+  request_delay_seconds: 2.0   # пауза между запросами (плюс случайный джиттер)
+  timeout_seconds: 25          # таймаут запроса/навигации
+  retries: 2                   # повторы при сетевых ошибках и 5xx
+  retry_backoff_seconds: 2.0   # базовая задержка перед повтором
+  challenge_wait_seconds: 12   # сколько ждать прохождения проверки браузера в Playwright
+  max_notifications_per_run: 15  # максимум карточек за один проход на профиль
+  proxy: null                  # напр. "http://user:pass@host:port"
+  use_playwright_fallback: true  # браузерный fallback при блокировке/проверке
+  playwright_headless: true
+  db_path: "data/avito.db"
+  log_path: "logs/avito-scanner.log"
+  log_level: "INFO"
+
+telegram:
+  disable_notification: false  # true — присылать без звука
+
+searches:
+  - name: "iPhone 15 Москва"
+    url: "https://www.avito.ru/moskva/telefony"
+    query: "iphone 15"
+    price_min: 50000
+    price_max: 90000
+    sort: "date"               # date | price_asc | price_desc
+    max_pages: 1
+    require_words: []          # например ["256"] — все слова обязательны
+    require_all_words: true    # false — достаточно любого из require_words
+    exclude_words: ["обмен", "ремонт"]
+    private_only: false        # только частные продавцы
+    company_only: false        # только компании
+    min_published_minutes: null  # например 180 — только объявления не старше 3 часов
+    notify_on_first_run: true  # false — первый проход только заполнит базу без уведомлений
+    extra_params: {}           # дополнительные параметры URL, напр. {"metro": "1"}

@@ -1,0 +1,36 @@
+# Рабочая конфигурация сканера (можно менять под свои задачи).
+
+defaults:
+  interval_seconds: 300
+  jitter_seconds: 60
+  max_pages: 1
+  request_delay_seconds: 2.0
+  timeout_seconds: 25
+  retries: 2
+  retry_backoff_seconds: 2.0
+  challenge_wait_seconds: 12
+  max_notifications_per_run: 15
+  proxy: null
+  use_playwright_fallback: true
+  playwright_headless: true
+  db_path: "data/avito.db"
+  log_path: "logs/avito-scanner.log"
+  log_level: "INFO"
+
+telegram:
+  disable_notification: false
+
+searches:
+  - name: "iPhone 15 Москва"
+    url: "https://www.avito.ru/moskva/telefony"
+    query: "iphone 15"
+    price_min: 50000
+    price_max: 90000
+    sort: "date"
+    max_pages: 1
+    require_words: []
+    exclude_words: ["обмен", "ремонт"]
+    private_only: false
+    company_only: false
+    min_published_minutes: null
+    notify_on_first_run: true
